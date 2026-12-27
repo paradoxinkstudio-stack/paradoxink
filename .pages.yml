@@ -1,0 +1,46 @@
+media:
+  input: images
+  output: images
+content:
+  - name: site
+    label: Mon site
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - {name: accroche, label: Phrase d'accueil, type: string}
+      - {name: presentation, label: Présentation, type: text}
+      - {name: styles, label: Styles (un par ligne), type: text}
+      - {name: texteProjet, label: Texte demande de projet, type: text}
+      - {name: texteRetouche, label: Texte retouche, type: text}
+      - {name: adresse, label: Adresse du salon, type: text}
+      - {name: instagram, label: Lien Instagram (https), type: string}
+      - {name: hero, label: Photo d'accueil, type: image}
+      - {name: lienProjet, label: Lien formulaire projet, type: string}
+      - {name: lienRetouche, label: Lien formulaire retouche, type: string}
+      - name: flashs
+        label: Flashs
+        type: object
+        list: true
+        fields:
+          - {name: nom, label: Nom ou référence, type: string}
+          - {name: images, label: Photos, type: image, list: true}
+          - {name: prix, label: Prix (facultatif), type: string}
+          - {name: taille, label: Dimensions, type: string}
+          - {name: statut, label: Statut, type: select, options: {values: [Disponible, Réservé]}}
+      - name: portfolio
+        label: Tatouages réalisés
+        type: object
+        list: true
+        fields:
+          - {name: image, label: Photo, type: image}
+          - {name: legende, label: Légende, type: string}
+      - name: infos
+        label: Informations et FAQ
+        type: object
+        list: true
+        fields:
+          - {name: titre, label: Titre ou question, type: string}
+          - {name: texte, label: Texte, type: text}
+      - {name: email, label: E-mail de contact, type: string}
+      - {name: mentions, label: Mentions légales et confidentialité, type: text}

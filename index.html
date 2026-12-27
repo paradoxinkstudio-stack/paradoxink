@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paradox Ink Studio</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bodoni-moda:500,500i|space-grotesk:400,500">
+<style>
+:root{--n:#111;--o:#f1efea;--a:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--n);color:var(--o);font:15px/1.6 'Space Grotesk',sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:500;line-height:1}
+a{color:inherit}
+header,section,footer{max-width:960px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid var(--o);padding-bottom:10px}
+h1{font-size:clamp(76px,22vw,210px);line-height:.88;margin:20px 0}h1 i{display:block}
+h1:empty,#presentation:empty,#accroche:empty{display:none}
+.arc{display:block;width:100%;height:clamp(330px,70vh,620px);object-fit:cover;background:#242320}
+#styles{font:italic 26px/1.35 'Bodoni Moda',serif;white-space:pre-line;margin:20px 0}
+.toc a{display:flex;justify-content:space-between;text-decoration:none;border-bottom:1px solid #555;padding:14px 0}
+h2{font-size:44px;font-style:italic;border-top:1px solid var(--o);padding-top:18px;margin-bottom:24px}
+section{padding-top:40px;padding-bottom:40px}
+.b{display:flex;justify-content:space-between;padding:16px 20px;margin:12px 0 32px;border:1px solid var(--o);text-decoration:none}
+.b::after{content:'→'}.p{background:var(--o);color:var(--n)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.ph{width:100%;aspect-ratio:4/5;object-fit:cover;background:#242320;cursor:zoom-in}
+.r{opacity:.5}small{color:var(--a)}
+details{border-bottom:1px solid #555;padding:16px 0}p{white-space:pre-line}
+footer a{display:inline-block;margin:12px 20px 0 0}
+dialog{border:0;background:none;margin:auto}dialog img{max-width:92vw;max-height:88vh}dialog::backdrop{background:#000e}
+</style></head><body>
+<header><div class="top"><span>Paradox Ink Studio</span><span>Annecy</span></div><h1>PARA<i>DOX</i></h1><img id="hero" class="arc" alt=""><p id="styles"></p><p id="accroche"></p><p id="presentation"></p>
+<div class="toc"><a href="#d"><span>Ton projet</span><span>p. 02</span></a><a href="#f"><span>Flashs</span><span>p. 03</span></a><a href="#c"><span>Les œuvres</span><span>p. 04</span></a><a href="#i"><span>Informations</span><span>p. 05</span></a></div></header>
+<section class="demande" id="d"><h2>Ton projet</h2><p id="texteProjet"></p><a class="b p" data-l="lienProjet">Faire une demande de tatouage</a><p id="texteRetouche"></p><a class="b" data-l="lienRetouche">Demander une retouche</a></section>
+<section id="f"><h2>Flashs</h2><div class="g" id="flashs"></div></section>
+<section id="c"><h2>Tatouages réalisés</h2><div class="g" id="portfolio"></div></section>
+<section id="i"><h2>Informations pratiques</h2><div id="infos"></div><details><summary>Mentions légales et confidentialité</summary><p id="mentions"></p></details></section>
+<footer><h2>Me retrouver</h2><p id="adresse"></p><a id="instagram" target="_blank" rel="noopener">Instagram</a><a id="email"></a></footer>
+<dialog onclick="this.close()"><img alt=""></dialog>
+<script>
+const $=i=>document.getElementById(i),el=(t,p,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.append(e);return e};
+function photo(p,src,alt){const i=el('img',p,'','ph');i.alt=alt||'';if(src){i.src=src;i.tabIndex=0;i.onclick=i.onkeydown=()=>{const d=document.querySelector('dialog');d.firstChild.src=src;d.showModal()}}}
+function lien(a,u){if(/^https:\/\//.test(u))a.href=u;else a.onclick=()=>alert('Formulaire bientôt disponible')}
+function show(d){
+for(const k of['accroche','presentation','mentions','styles','texteProjet','texteRetouche','adresse','email'])$(k).textContent=d[k]||'';
+if(d.email)$('email').href='mailto:'+d.email;if(/^https:\/\//.test(d.instagram))$('instagram').href=d.instagram;else $('instagram').hidden=true;
+if(d.hero)$('hero').src=d.hero;
+document.querySelectorAll('[data-l]').forEach(a=>lien(a,d[a.dataset.l]));
+for(const f of d.flashs||[]){const r=f.statut==='Réservé',c=el('article',$('flashs'),'',r?'r':'');(f.images?.length?f.images:['']).forEach(s=>photo(c,s,f.nom));el('h3',c,f.nom);el('small',c,[f.taille,f.prix,f.statut].filter(Boolean).join(', '));if(!r){const a=el('a',c,'Réserver ce flash','b');lien(a,d.lienProjet);a.title='Indique '+f.nom+' dans le formulaire'}}
+for(const x of d.portfolio||[]){const c=el('figure',$('portfolio'));photo(c,x.image,x.legende);el('small',c,x.legende)}
+for(const q of d.infos||[]){const c=el('details',$('infos'));el('summary',c,q.titre);el('p',c,q.texte)}}
+window.DATA?show(window.DATA):fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(show);
+</script></body></html>

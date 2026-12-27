@@ -1,0 +1,58 @@
+{
+ "accroche": "",
+ "presentation": "",
+ "hero": "",
+ "lienProjet": "",
+ "lienRetouche": "",
+ "email": "",
+ "flashs": [
+  {
+   "nom": "Flash 01",
+   "images": [],
+   "prix": "",
+   "taille": "8 × 5 cm",
+   "statut": "Disponible"
+  },
+  {
+   "nom": "Flash 02",
+   "images": [],
+   "prix": "",
+   "taille": "10 × 7 cm",
+   "statut": "Réservé"
+  }
+ ],
+ "portfolio": [
+  {
+   "image": "",
+   "legende": "Pièce 1"
+  },
+  {
+   "image": "",
+   "legende": "Pièce 2"
+  },
+  {
+   "image": "",
+   "legende": "Pièce 3"
+  }
+ ],
+ "infos": [
+  {
+   "titre": "Comment se passe une demande ?",
+   "texte": "Tu remplis le formulaire. Je réponds par e-mail sous 7 jours avec une estimation. L’acompte confirme ensuite la réservation."
+  },
+  {
+   "titre": "Retouches",
+   "texte": "Une retouche est offerte entre 1 et 3 mois après la séance si les soins ont été respectés."
+  },
+  {
+   "titre": "Acompte",
+   "texte": "Conditions à compléter."
+  }
+ ],
+ "mentions": "Paradox Ink Studio, micro-entreprise\nResponsable du site : [prénom et nom]\nAdresse : [adresse professionnelle]\nContact : [e-mail et téléphone]\nSIRET : [numéro]\nMédiateur de la consommation : [nom et site]\nHébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis\n\nConfidentialité : les informations envoyées par les formulaires (Tally) servent uniquement à traiter ta demande. Elles sont conservées [durée]. Tu peux demander à les consulter, les corriger ou les supprimer par e-mail.",
+ "texteProjet": "Pour toute demande de projet ou de tatouage, merci de cliquer ci-dessous et de remplir le formulaire. Je te réponds par e-mail sous 7 jours.",
+ "texteRetouche": "Ton tatouage a cicatrisé et a besoin d’une retouche ? Remplis ce formulaire avec une photo nette.",
+ "styles": "Black and grey\nBlackwork\nCompositions mixtes\nmicro-réalisme, black calligraphie, ornemental",
+ "adresse": "",
+ "instagram": ""
+}
