@@ -3,6 +3,8 @@
   "styles": "Black and grey\nBlackwork\nCompositions mixtes\nmicro-réalisme, black calligraphie, ornemental",
   "texteProjet": "Pour toute demande de projet ou de tatouage, merci de cliquer ci-dessous et de remplir le formulaire. Je te réponds par e-mail sous 7 jours.",
   "texteRetouche": "Ton tatouage a cicatrisé et a besoin d’une retouche ? Remplis ce formulaire avec une photo nette.",
+  "adresse": "7 Rue du Vieux Moulin, 74960 Annecy",
+  "instagram": "https://www.instagram.com/paradox.ink.studio?avpt=YmQ0cXJqanpla2Qz&utm_source=qr",
   "lienProjet": "https://tally.so/r/xVZeOd",
   "lienRetouche": "https://tally.so/r/dbPLqd",
   "flashs": [
@@ -42,5 +44,6 @@
       "texte": "Conditions à compléter."
     }
   ],
+  "email": "paradoxinkstudio@gmail.com",
   "mentions": "Paradox Ink Studio, micro-entreprise\nResponsable du site : [prénom et nom]\nAdresse : [adresse professionnelle]\nContact : [e-mail et téléphone]\nSIRET : [numéro]\nMédiateur de la consommation : [nom et site]\nHébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis\n\nConfidentialité : les informations envoyées par les formulaires (Tally) servent uniquement à traiter ta demande. Elles sont conservées [durée]. Tu peux demander à les consulter, les corriger ou les supprimer par e-mail."
 }
